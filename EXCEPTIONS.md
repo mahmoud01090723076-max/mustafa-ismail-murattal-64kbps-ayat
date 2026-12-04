@@ -197,3 +197,10 @@ All seven were cut from the official misrquran radio part audio, never boosted f
 - 016068: the first alignment collapsed this ayah to 0.3 s and pushed its audio into 016069. Recomputed from the word timestamps to the pause after يعرشون at 2334.09 s. Caught by file duration, not by the word gate
 - part 1 opens with an isti'adha and basmala artifact and then goes straight to 016:81; ayat 70-80 are not in part 1, which is what proves the split point
 - word check 129/129 files, 17 flags, all of them ASR truncation, repetition loops or tokenisation; every file that follows a flagged one starts on the correct ayah head, so no cut overran its ayah
+
+## 009 At-Tawbah, 010 Yunus, 101 Al-Qari'ah, 113 Al-Falaq level pass (2026-12-05)
+- 009: live was -22.0 LUFS TP -3.9. Gain +2.9 dB, peak-bound: lands -19.6 LUFS, TP -1.2. More gain would cross the -1.0 dBTP ceiling; not chased, no limiter.
+- 010: live was -19.0 LUFS but clipping, TP +0.6 (27 files over -1.0). Peak cap -1.5 dB -> -20.9 LUFS, TP -1.3. Ceiling wins over target.
+- 101: live -18.3 LUFS. Gain -0.2 dB -> -19.0 LUFS, TP -1.7.
+- 113: live -18.3 LUFS. Gain -0.2 dB -> -19.0 LUFS, TP -1.7.
+- All four: gain on the existing cut, boundaries untouched.
