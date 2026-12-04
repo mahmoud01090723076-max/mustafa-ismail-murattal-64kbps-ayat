@@ -48,50 +48,17 @@ the re-encode loss compensated:
 017: all 112 files checked for first word, last word and count against the ayah text,
 0 flags. 018062, 023051, 023084 and 023090: clean.
 
-## 061 As-Saff (2026-12-04)
-- re-cut from radio part 38, 64k rebuilt from corrected 128k; -19.11 LUFS, TP -1.75
+### 021 is peak-bound
+Part 11083991 sits at -21.1 LUFS with a peak of -2.2 dBFS. Reaching -19.0 needs +2.9 dB,
+which puts the peak at +0.3 dBFS, over the -1.0 ceiling. Gain is held at +1.6 dB: peak
+lands on -1.0 and the surah measures -20.3 LUFS at 128k and -20.7 at 64k, 1.3 LU short of
+target. The ceiling is the limit, so the gain was not chased and no limiter was added.
 
-## 062 Al-Jumu'ah (2026-12-04)
-- re-cut from radio part 38, 64k from corrected 128k; -18.99 LUFS, TP -1.23
+### 024 re-cut
+Cut from part 11083975 at -2.9 dB: -19.1 LUFS at 128k, -19.5 at 64k, peak -3.1 dBFS.
+024039 sat at a 2.00 s head in the source, so it is cut with a 0.50 s offset to a 1.50 s
+head like the other trimmed files.
 
-## 073-080 re-cut (2026-12-04)
-
-Cut to the master, not to the old live durations: boundaries are the midpoints of the pauses
-between ayat as measured on the radio master (073 ayat 1-19 from part 39, ref 11083997; 073
-ayah 20 and 074-080 from part 40, ref 11083984). Source identified per surah by a 4 s head
-template over a lag ladder (coefficient 1.00 at coherent lags; the mp3quran r1 set is a
-different recording, r 0.25-0.47, and was not used). One gain per level region, +0.4 dB of
-encode cost folded in, so every surah lands at -19.0/-19.1 LUFS at both 128k and 64k. Peaks
--1.1 to -3.5 dBTP; 078 and 079 sit lowest (-3.2/-3.5) because their source is the quietest
-part of the part-40 level spread.
-
-| surah | files | live total s | master total s | new total s | gain dB |
-|---|---|---|---|---|---|
-| 073 | 21 | 244.7 | 254.4 | 255.2 | 4.4 (ayat 1-19) / 10.4 (ayah 20) |
-| 074 | 57 | 319.4 | 348.5 | 348.2 | 8.3 |
-| 075 | 41 | 211.7 | 229.7 | 230.2 | 6.3 |
-| 076 | 32 | 340.9 | 357.8 | 357.7 | 5.9 |
-| 077 | 51 | 263.5 | 290.9 | 291.0 | 7.1 |
-| 078 | 41 | 241.5 | 272.0 | 272.1 | 2.9 |
-| 079 | 47 | 247.0 | 276.9 | 277.3 | 2.9 |
-| 080 | 43 | 198.2 | 218.9 | 219.1 | 3.8 |
-
-Totals come out LONGER than the live files (074 348.2 vs 319.4 s) because the earlier build
-trimmed the inter-ayah pauses; the master total is the pass test and every surah now matches
-it within 0.6 s.
-
-### 073 ayah 20, +10.4 dB
-Part 40 opens on a station break and fades up: -34.3 LUFS over 0-10 s, settling to -26.2 by
-180-300 s. 073 ayah 20 is the only ayah cut from that fade-up, so it needs +10.4 dB where the
-rest of 073 needs +4.4. The boost lifts the noise floor with the voice. Audible check: no
-clipping (TP -1.1 dBFS), noise rises with speech and does not pump. This is the one file in
-the range whose level is set by a fade rather than by steady programme.
-
-### Verification
-- 333 files, ayah counts match the surah text (073 21, 074 57, 075 41, 076 32, 077 51, 078 41,
-  079 47, 080 43); no empty files, none under 1 s, none under 15 % speech.
-- Edges: 50 files have no silence at one edge; all are frame padding or a pause shorter than
-  0.06 s, none at speech level.
-- Head words read back for 074001-074003 and 073016: correct first words.
-- ASR word check: base model flags 28 of 103 short ayat and is unusable as a gate; the small
-  model re-read the flags and 2-3 word ayat are unverifiable by ASR. No text defect confirmed.
+### Word check, 021 and 024
+021: all 113 files checked, 0 flags. 024: all 65 files checked, 0 flags. Neither surah has
+a head over 1.5 s or a tail over 2.0 s.
