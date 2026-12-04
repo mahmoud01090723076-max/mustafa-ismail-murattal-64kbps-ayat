@@ -165,3 +165,10 @@ All seven were cut from the official misrquran radio part audio, never boosted f
 - Word check before push, every surah: the last ayah ends on its final word in all seven. 046001 is "حم" and returns no transcript words; verified by RMS (-30.2 dBFS) and 5.13 s duration instead.
 - Live totals vs master spans: 042 1342.3 / 1342.3, 043 1263.9 / 1263.9, 044 542.8 / 542.8, 045 734.0 / 734.0, 046 912.6 / 912.5, 047 863.4 / 863.4, 048 907.8 / 907.8. The surah total follows the master, so it differs from any earlier live build that was levelled per ayah.
 - 041 is not in this set: it was dropped from this lane and handed to the 039-040 lane, which already had part 32 open.
+
+## 020 Ta-Ha (2026-12-04)
+- straddles two parts: files 000-036 from part 11083973, 037-135 from part 11083991
+- 020037 does not sit in the first part at all: it begins at 8.97 s of part 11083991, immediately before 020038 at 15.49 s, because 020036 ends at 2403.5 s of a part that runs out at 2408.45. An unconstrained search had placed it at 2388.66 on a repeated phrase (0.636); pinned by neighbour, it correlates at 0.961
+- two span gains, +0.40 dB (part 11083973) and +2.30 dB (part 11083991), both well inside the -1.0 peak ceiling: -19.0 LUFS at 128k, -19.4 at 64k, peak -2.3 / -2.9
+- 020035 sat at a 1.60 s head, so it is cut with a 0.10 s offset to a 1.50 s head
+- all 136 files word-checked, 0 flags; no head over 1.5 s, no tail over 2.0 s
