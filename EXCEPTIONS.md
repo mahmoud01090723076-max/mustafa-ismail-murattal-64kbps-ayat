@@ -207,3 +207,13 @@ All seven were cut from the official misrquran radio part audio, never boosted f
 
 ## 004 An-Nisa level pass (2026-12-05)
 - live was -19.7 LUFS, TP -1.7. Gain +0.6 dB -> -19.5 LUFS, TP -1.5, inside the -1.0 dBTP ceiling. Gain on the existing cut, boundaries untouched.
+
+## 063 Al-Munafiqun (closed 2026-12-05)
+- limiter-free re-cut from radio part 38 (refno 11084002), span 2032.06-2322.93, one span gain +2.0 dB, no limiter -> -20.3 LUFS (128k) / -20.3 (64k), worst-file TP -1.2 / -1.3
+- 12 files (basmala + 11 ayat); boundaries re-derived by waveform cross-correlation against the part and snapped to pause midpoints with 120 ms edge fades
+- PEAK-BOUND: ships 1.3 LU short of -19.0 because 063001 tops out at the -1.0 dBTP ceiling
+- the previous build's 063011 carried the full sadaqa Allah al-adhim tail (17.79 s); the re-cut ends on ta'malun at 2322.93 with a 0.2 s fade, sadaqa excluded
+- note: the old 063 files were NOT cut from this part-38 master (waveform uncorrelated, r=0.07, while 061/062/064 match at r~1.0); the re-cut restores source consistency with the neighbours
+
+## 062 Al-Jumu'ah (cleanup pass closed 2026-12-05)
+- stale: the shipped 062011 already includes the full madd of al-raziqin (fades by 2029.5 s in the part) and correctly excludes the sadaqa (2029.6-2030.2). No work needed.
