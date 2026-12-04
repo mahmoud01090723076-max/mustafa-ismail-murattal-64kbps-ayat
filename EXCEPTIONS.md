@@ -143,3 +143,25 @@ Repo total vs r1 master: -0.9% to 0.0%, matching the logged tail trims surah by 
 - both spans are peak-bound, same encoder overshoot as 064; the level sits ~2.4 LU under -19.0 as the honest result
 - part 39 does NOT open on Talaq 3: it opens with isti'adha and basmala, then Talaq 4. Talaq 3 is at the end of part 38 (2824-2831 s) before صدق الله العظيم. Count is continuous across the join, no gap and no repeat.
 - tooling: the misrquran HLS API answers curl but returns 403 to python urllib. Use curl for the API call.
+
+## Surahs 042-048, first-generation re-cut (2026-12-04, lane D2a)
+
+All seven were cut from the official misrquran radio part audio, never boosted from a live file. One gain per level region = the surah's own slice of the part it sits in; every region was measured on the master span, cut, measured after encode, and corrected. Peak ceiling -1.0 dBTP wins over -19.0; head ceiling 1.5 s and tail ceiling 2.0 s applied as ceilings only. Boundaries at the midpoint of the master's own pause.
+
+| surah | part ref | files | span (s) | master LUFS | gain (derived, see note) | after 128k / 64k | TP 128k / 64k |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 042 Ash-Shura | 11083995 | 54 | 1181.4-2523.7 | -20.5 | +1.8 | -19.1 / -19.2 | -1.2 / -0.9 |
+| 043 Az-Zukhruf | 11083980 | 90 | 3.2-1267.1 | -21.7 | +3.1 | -19.0 / -19.0 | -5.1 / -4.7 |
+| 044 Ad-Dukhan | 11083980 | 60 | 1264.4-1807.2 | -21.4 | +2.8 | -19.0 / -19.4 | -1.0 / -1.1 |
+| 045 Al-Jathiya | 11084005 | 38 | 1804.9-2538.9 | -26.2 | +7.6 | -19.0 / -19.0 | -1.9 / -1.6 |
+| 046 Al-Ahqaf | 11084005 then 11083998 | 36 | 2543.2-2857.7 and 8.2-606.3 | -25.5 / -24.6 | +7.0 / +6.0 | -19.0 / -19.1 | -2.6 / -2.5 |
+| 047 Muhammad | 11083998 | 39 | 604.2-1467.6 | -24.2 | +5.6 | -19.0 / -19.1 | -3.2 / -3.3 |
+| 048 Al-Fath | 11083998 | 30 | 1465.3-2373.2 | -23.6 | +5.0 | -19.0 / -19.0 | -3.0 / -3.2 |
+
+- 046 is the widest gain split in the set: ayahs 1-14 sit at the tail of part 34 and need +7.0 dB, ayahs 15-35 open part 35 and need +6.0 dB. Cutting one gain for both would have put a 1.0 dB step at 46:15. Both regions land at -19.0 with 6 dB of peak headroom. 045 is the other extreme: its own slice of part 34 reads -26.2 LUFS even though 046's slice of the same part reads -25.5, so the part figure tells you nothing about the slice.
+- 044 is 64k peak-bound: the 64k encode decodes at -1.1 dBTP and cannot take the extra 0.4 dB that would bring it to -19.0, so it ships at -19.4. Do not raise it.
+- Every part here opens on the surah the map says, except that part 35 opens with the basmala and then 46:15 at 9.7 s; 046 ayah 1 ("حم") is 5 s and sits at the very end of part 34. Part 34 does not open on 045: the end of 044 (044046 onward) is the tail of part 33, and 045 starts 1804.9 s into part 34.
+- The gain column for 042-045 is derived, not read from the run log: gain = measured after-level - master span LUFS + 0.4 dB encoder cost. The formula reproduces the two runs where the applied gain is known exactly (047 +5.6, 048 +5.0), so it is stated here rather than guessed. 046's two gains were measured and applied directly.
+- Word check before push, every surah: the last ayah ends on its final word in all seven. 046001 is "حم" and returns no transcript words; verified by RMS (-30.2 dBFS) and 5.13 s duration instead.
+- Live totals vs master spans: 042 1342.3 / 1342.3, 043 1263.9 / 1263.9, 044 542.8 / 542.8, 045 734.0 / 734.0, 046 912.6 / 912.5, 047 863.4 / 863.4, 048 907.8 / 907.8. The surah total follows the master, so it differs from any earlier live build that was levelled per ayah.
+- 041 is not in this set: it was dropped from this lane and handed to the 039-040 lane, which already had part 32 open.
