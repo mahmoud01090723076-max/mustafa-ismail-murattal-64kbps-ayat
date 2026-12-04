@@ -181,3 +181,19 @@ All seven were cut from the official misrquran radio part audio, never boosted f
 - one span gain +2.5 dB -> -19.0 LUFS at 128k, -19.4 at 64k, peak -3.4 / -3.5. Not peak-bound
 - 13 files; no head over 1.5 s, no tail over 2.0 s; all 13 word-checked, 0 flags
 - tail check on the last speech run of 066012 reads "وكتبه وكانت من القانتين", the surah's own last words, so no trailing basmala
+
+## 015 Al-Hijr (re-cut 2026-12-04)
+- cut from radio part 19 (ref 11083988), span 0-954.30 s of the part, first generation, never re-encoded from an existing file
+- 100 files (basmala + 99 ayat); one span gain +3.2 dB; -19.0 LUFS, TP -4.4 dBFS
+- boundaries on the pause nearest each next ayah's first word; the last file ends on the surah's final word
+- word check 100/100 files, 4 flags: 015001 carries a basmala artifact before the huruf muqatta'a, 015049 and 015092 are tokenisation, 015016's last word is misheard while its tail measures -52 dB RMS and its duration is inside the live file's - tested and shipped
+- total 954.3 s against the live 949.55 s; the extra 4.75 s is the master span, not padding
+
+## 016 An-Nahl (re-cut 2026-12-04)
+- straddles two parts: basmala + ayat 1-80 from part 19 (span 954.30-2744.23 s), ayat 81-128 from part 1 (ref 11546051, span 0.00-933.54 s)
+- 129 files (basmala + 128 ayat); two span gains, -1.0 dB on the part 19 half and -0.7 dB on the part 1 half; -19.0 LUFS on both halves, TP -6.2 (ayat 1-80) and -3.5 (ayat 81-128)
+- the basmala file 016000 measures -22.7 LUFS on its own because the sheikh's basmala is soft in the master; the same span gain was applied and the level was not raised
+- SEAM at 016:81: speech-only measurement over 60 s either side with silence under -35 dB stripped gives part 19 -16.4 LUFS against part 1 -21.0 LUFS, a 4.6 LU step. The step is in the master, not a gain error, and it is accepted with no ramp: a ramp inside a surah would edit the sheikh's performance
+- 016068: the first alignment collapsed this ayah to 0.3 s and pushed its audio into 016069. Recomputed from the word timestamps to the pause after يعرشون at 2334.09 s. Caught by file duration, not by the word gate
+- part 1 opens with an isti'adha and basmala artifact and then goes straight to 016:81; ayat 70-80 are not in part 1, which is what proves the split point
+- word check 129/129 files, 17 flags, all of them ASR truncation, repetition loops or tokenisation; every file that follows a flagged one starts on the correct ayah head, so no cut overran its ayah
