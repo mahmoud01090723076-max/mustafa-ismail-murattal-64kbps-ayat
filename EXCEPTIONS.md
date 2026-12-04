@@ -47,3 +47,6 @@ the re-encode loss compensated:
 ### Word check
 017: all 112 files checked for first word, last word and count against the ayah text,
 0 flags. 018062, 023051, 023084 and 023090: clean.
+
+## 061 As-Saff (2026-12-04)
+- re-cut from radio part 38, 64k rebuilt from corrected 128k; -19.11 LUFS, TP -1.75
