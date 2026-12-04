@@ -50,3 +50,6 @@ the re-encode loss compensated:
 
 ## 061 As-Saff (2026-12-04)
 - re-cut from radio part 38, 64k rebuilt from corrected 128k; -19.11 LUFS, TP -1.75
+
+## 062 Al-Jumu'ah (2026-12-04)
+- re-cut from radio part 38, 64k from corrected 128k; -18.99 LUFS, TP -1.23
