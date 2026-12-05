@@ -217,3 +217,48 @@ All seven were cut from the official misrquran radio part audio, never boosted f
 
 ## 062 Al-Jumu'ah (cleanup pass closed 2026-12-05)
 - stale: the shipped 062011 already includes the full madd of al-raziqin (fades by 2029.5 s in the part) and correctly excludes the sadaqa (2029.6-2030.2). No work needed.
+
+## Surahs 007-010, radio re-cut (2026-12-05)
+- Source: misrquran radio master, parts 11-15. The previous build cut at the middle of each pause but dropped the pause's tail and head, so every join lost about 1.5 s of the sheikh's own silence. The re-cut splits each pause across the two files that meet there - tail of one, head of the next - and the midpoint is not required.
+- Method: 8 kHz / 10 ms envelope, speech-unit segmentation at a 0.8 s gap, DP fit of unit spans to ayah text length, cut at the quietest frame inside each pause. Re-encoded from the master, so no frame was ever moved.
+
+| surah | parts | files | joins | total before -> after (s) | 128k LUFS / TP | 64k LUFS / TP |
+| --- | --- | --- | --- | --- | --- | --- |
+| 007 Al-A'raf | 11,12,13 | 207 | 206 | 4460.07 -> 4789.38 (+329.3) | -19.0 / -1.1 | -19.4 / -1.3 |
+| 008 Al-Anfal | 13 | 76 | 75 | 1763.89 -> 1870.68 (+106.8) | -19.0 / -1.6 | -19.0 / -1.2 |
+| 009 At-Tawbah | 13,14 | 129 | 128 | 3157.73 -> 3333.99 (+176.3) | -19.1 / -1.1 | -19.5 / -1.3 |
+| 010 Yunus | 14,15 | 110 | 109 | 2256.57 -> 2413.28 (+156.7) | -19.9 / -1.0 | -20.6 / -1.3 |
+
+- 010 is peak-bound: at -19.0 its decoded peak crosses the -1.0 dBTP ceiling, so it ships 0.9 LU low at 128k and 1.6 LU low at 64k. The ceiling wins over the target; do not raise it.
+- Every join in the four sits inside a measured silence, the loudest cut point at -47 dB or lower. Each new file was checked against the old build for content continuity: the old speech inside the new files correlates at 0.98 or better, so nothing was cut off.
+- Part-13 gate before any of this shipped: the same method reproduced 008's 75 known ayah starts with a median error of -0.02 s, 74 of 75 within 1 s. The single miss is ayah 1 absorbing the basmala, which is why the basmala now always gets its own unit.
+
+## The twelve from mp3quran r1, re-cut from the radio (2026-12-05)
+- Source change: these twelve were previously cut from the mp3quran r1 per-ayah set. They are now cut from the misrquran radio master, so every re-cut surah in both repos comes from one performance. Head-template correlation between the r1 files and the radio is 0.086 for this set - a different session, different tempo - so nothing was reused: every file is a fresh encode from the master.
+- Basmala: in this recording the basmala is its own phrase before ayah 1, so it ships as 000. Where a part opens mid-mushaf the part head may carry an isti'adha; it is not part of the surah and is dropped.
+
+| surah | part(s) | files | span in the part(s) (s) | 128k LUFS / TP | 64k LUFS / TP |
+| --- | --- | --- | --- | --- | --- |
+| 029 Al-Ankabut | 27 | 70 | 852.43-2269.71 (1417.28) | -19.5 / -1.8 | -19.9 / -1.2 |
+| 030 Ar-Rum | 27 + 28 | 61 | 2270.39-2391.89 and 0.30-977.55 (1099.14) | -19.5 / -1.7 | -20.4 / -2.5 |
+| 032 As-Sajdah | 28 | 31 | 1679.23-2183.94 (504.71) | -19.5 / -1.0 | -20.3 / -1.7 |
+| 059 Al-Hashr | 38 | 25 | 124.15-844.20 (720.05) | -19.4 / -5.3 | -20.2 / -5.9 |
+| 081 At-Takwir | 40 | 30 | 2095.05-2246.76 (151.71) | -19.5 / -2.6 | -19.9 / -3.2 |
+| 084 Al-Inshiqaq | 41 | 26 | 4.70-156.31 (151.61) | -19.5 / -3.6 | -19.9 / -4.4 |
+| 085 Al-Buruj | 41 | 23 | 156.90-316.45 (159.55) | -19.4 / -3.8 | -19.8 / -3.8 |
+| 086 At-Tariq | 41 | 18 | 317.30-419.19 (101.89) | -19.5 / -5.1 | -20.0 / -5.5 |
+| 087 Al-A'la | 41 | 20 | 420.30-534.44 (114.14) | -19.5 / -4.1 | -20.0 / -5.2 |
+| 088 Al-Ghashiyah | 41 | 27 | 535.20-680.38 (145.18) | -19.4 / -4.5 | -19.8 / -3.7 |
+
+- 029 is the only file of the twelve that needed a limiter: its peaks ran 2 dB hot against -19.0, so it takes a true-peak limiter at -1.5 dB and lands at -19.5. The other eleven are limiter-free.
+- 030 straddles parts 27 and 28. The join sits in the pause between 30:8 and 30:9, and the ayah count is continuous across it with no repeat and no gap.
+- 084 opens part 41. The part head is an isti'adha at 0.22-4.70 s which is dropped, then the basmala at 4.70-9.84, then ayah 1.
+- 083's last ayah is followed by صدق الله العظيم in part 40; the sadaqa is excluded, as in 063.
+- Boundary shape: every file's head silence is 1.4 s or less and every tail 1.3 s or less, so each pause is split between the two files that meet there rather than piled on one side. Two files in 059 were over the 1.5 s head ceiling and their cuts were moved 0.29 s and 0.15 s further into the same pause before shipping.
+- Fit quality, stated honestly: the duration-against-text check sits between 0.76 and 1.49 of expectation for the shipped files. The two surahs whose fit was weakest against the text prior (082 at 0.70, 083 at 0.75) are exactly the two the transcript check failed, and they are NOT in this push - see below.
+- First-pass error, fixed before shipping: the fit put the basmala one unit late in 081, so 082's real basmala sat on the tail of 081's last ayah. The transcript check found it; 081_029 is now 11.91 s and ends on ayah 29, and 082's basmala is its own file in the 082 re-fit.
+- 082 and 083 are held back: they still ship their old mp3quran r1 files in this commit. The transcript check found real boundary errors inside both - 082_012 carries ayah 12 and 13, 082_019 carries only the second clause of ayah 19, and in 083 the 26/27 cut sits 3.1 s early with a one-ayah shift running from 027 to 036. They will ship in a second commit once the re-fit is transcribed.
+
+## 64k rebuilds (2026-12-05)
+- 002246 (Al-Baqarah 246) and 004136 (An-Nisa 136): the shipped 64k files did not match their 128k twins in length or content. Both rebuilt from the radio master at 64k on the same cut points as the twin, levelled to the twin. Now 56.095 s and 33.153 s, identical to the 128k files to the millisecond.
+- 007195 was reported broken but is not: both editions are 43.35 s and match the 128k twin. Nothing changed.
